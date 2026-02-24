@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>estebanSape</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f4f4;
+}
+
+header{
+  background:black;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  margin:0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+  text-align:center;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card h3{
+  margin:10px 0 5px;
+}
+
+.price{
+  color:green;
+  font-weight:bold;
+}
+
+button{
+  background:black;
+  color:white;
+  border:none;
+  padding:10px;
+  margin:10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:green;
+}
+
+.footer{
+  text-align:center;
+  padding:20px;
+  background:black;
+  color:white;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>estebanSape</h1>
+<p>Choisissez vos articles et envoyez votre sélection</p>
+</header>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://picsum.photos/300?1">
+<h3>T-shirt Noir</h3>
+<p class="price">20 €</p>
+<button onclick="ajouter('T-shirt Noir - 20€')">Choisir</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?2">
+<h3>Sneakers Blanches</h3>
+<p class="price">75 €</p>
+<button onclick="ajouter('Sneakers Blanches - 75€')">Choisir</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?3">
+<h3>AirPods</h3>
+<p class="price">120 €</p>
+<button onclick="ajouter('AirPods - 120€')">Choisir</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?4">
+<h3>Montre Sport</h3>
+<p class="price">50 €</p>
+<button onclick="ajouter('Montre Sport - 50€')">Choisir</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?5">
+<h3>Parfum 100ml</h3>
+<p class="price">60 €</p>
+<button onclick="ajouter('Parfum 100ml - 60€')">Choisir</button>
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<button onclick="envoyer()">Envoyer ma sélection</button>
+</div>
+
+<div class="footer">
+© 2026 estebanSape
+</div>
+
+<script>
+let selection = [];
+
+function ajouter(article){
+  selection.push(article);
+  alert("Article ajouté !");
+}
+
+function envoyer(){
+  if(selection.length === 0){
+    alert("Aucun article sélectionné");
+    return;
+  }
+
+  let message = selection.join("%0D%0A");
+
+  window.location.href = "mailto:leseuresteban999@gmail.com?subject=Commande estebanSape&body=" + message;
+}
+</script>
+
+</body>
+</html>
